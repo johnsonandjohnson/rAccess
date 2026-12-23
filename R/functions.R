@@ -63,7 +63,6 @@
 #' @importFrom tidyr pivot_longer
 #' @importFrom dplyr filter
 #' @importFrom dplyr mutate
-#' @importFrom here here
 #' @importFrom yaml read_yaml
 #' @importFrom shinyalert shinyalert
 #'
@@ -181,8 +180,7 @@ rAccess <- R6Class(
                           verbose = FALSE,
                           secure_mode = FALSE) {
       if (!is.null(config)) {
-        yaml_file <- here::here(config)
-        raccess_config <- yaml::read_yaml(file = yaml_file, eval.expr = TRUE)
+        raccess_config <- yaml::read_yaml(file = config, eval.expr = TRUE)
         params <- raccess_config$parameters
         app_name <- params$app_name
         pin_name <- params$pin_name

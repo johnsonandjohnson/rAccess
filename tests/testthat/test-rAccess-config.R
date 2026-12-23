@@ -10,3 +10,23 @@ test_that("reading from a sample config file!!", {
     )
   )
 })
+
+test_that("rAccess resolves relative config paths from working directory", {
+  work_dir <- tempfile("rAccess_config_")
+  dir.create(work_dir)
+  expect_true(use_config(file_name = "sample_rAccess.yml", path = work_dir))
+
+  old_dir <- setwd(work_dir)
+  on.exit(
+    {
+      setwd(old_dir)
+      unlink(work_dir, recursive = TRUE)
+    },
+    add = TRUE
+  )
+
+  expect_no_error(
+    iam <- rAccess$new(user = "UserID", config = "sample_rAccess.yml")
+  )
+  expect_identical(iam$app_name, "demoApp")
+})
